@@ -146,7 +146,7 @@ fuel-core run \
 
 Congratulations, your Fuel node is up and running!  
 
-## Creating a service with SystenD
+### Creating a service with SystenD
 SystemD facilitates automatic and reliable management of the Fuel node, improving operational stability and efficiency.
 
 - Automation: SystemD allows you to automatically start the Fuel node at system start-up, ensuring that it is always up and running.
