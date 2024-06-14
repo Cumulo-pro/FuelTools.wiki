@@ -124,7 +124,7 @@ mkdir .fuel-sepolia-testnet
 cp -r chain-configuration/ignition/* ~/.fuel-sepolia-testnet/
 ```
 
-- Start the node
+### Start the node
 ```bash
 fuel-core run \
 --service-name=<TU NODO>-sepolia-testnet-node \
