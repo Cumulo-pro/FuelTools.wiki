@@ -12,7 +12,7 @@
 4. [Generate a New P2P Key](#generate-a-new-p2p-key)
 5. [Chain Configuration](#chain-configuration)
 6. [Start the Node](#start-the-node)
-7. [Creating a Service with SystemD](#creating-a-service-with-systemd)
+7. [Creating a Service with SystemD](#SystemD)
 
 ________________________________________________________________________________
 
@@ -146,7 +146,8 @@ fuel-core run \
 
 Congratulations, your Fuel node is up and running!  
 
-### Creating a service with SystenD
+### SystemD
+Creating a service with SystenD  
 SystemD facilitates automatic and reliable management of the Fuel node, improving operational stability and efficiency.
 
 - Automation: SystemD allows you to automatically start the Fuel node at system start-up, ensuring that it is always up and running.
