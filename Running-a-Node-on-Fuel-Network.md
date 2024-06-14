@@ -70,12 +70,12 @@ The next step is to obtain an API key from any RPC provider that supports the Se
 - Select the Free plan  
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/131c9958-fee7-4ce9-b640-13e682cc107f)
 
-- Click on the button “Create new app”
+- Click on the button “Create new app”  
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/cd41c911-b17b-4c27-8f31-80a920d390ce)
 
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/91c07df0-d4a6-4ccf-9ae4-a4ec7daf4624)
 
-- Test the API by sending the first request.
+- Test the API by sending the first request    
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/ca25b788-3ee4-4449-b44a-5d3a988b5407)
 
 - Copy the CLI command and use it on your server  
@@ -93,4 +93,5 @@ https://eth-sepolia.g.alchemy.com/v2/AvlIDj-8eJlcz2NfOK1iMbR5iK1MnAtO
 {"message":"Method Not Allowed","logref":null,"path":null,"_embedded":{"errors":[{"message":"Method [GET] not allowed for URI [/v2/AvlIDj-8eJlcz2NfOK1iMbR5iK1MnAtO]. Allowed methods: [POST]","logref":null,"path":null,"_embedded":{},"_links":{}}]},"_links":{"self":{"href":"/v2/AvlIDj-8eJlcz2NfOK1iMbR5iK1MnAtO","templated":false,"profile":null,"deprecation":null,"title":null,"hreflang":null,"type":null,"name":null}}}
 ```
 
+### Generate a new P2P key
 
