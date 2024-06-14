@@ -171,4 +171,19 @@ LimitNOFILE=65535
 WantedBy=multi-user.target 
 EOF
 ```
+Reloads the SystemD configuration, enables the Fuel node for automatic start, starts the service and displays its current status  
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable fueld
+sudo systemctl start fueld
+sudo systemctl status fueld.service
+```
+![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/7cb19847-de29-4cf5-b5f6-62c83c5b6f38)
+
+- To view the logs run  
+```bash
+sudo journalctl -u fueld -f -o cat
+```
+
+![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/76345472-cc95-4d2c-a00b-eca8084202eb)
 
