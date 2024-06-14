@@ -2,6 +2,20 @@
 
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/7346df13-488d-4ffe-8db6-3bcedb9bfbe2)
 
+## Table of Contents
+
+1. [Hardware Requirements](#hardware-requirements)
+2. [Node Installation](#node-installation)
+   - [Prepare the Environment](#prepare-the-environment)
+   - [Install Fuel Toolchain](#install-fuel-toolchain)
+3. [Obtaining a Sepolia API Key (Ethereum Testnet)](#obtaining-a-sepolia-api-key-ethereum-testnet)
+4. [Generate a New P2P Key](#generate-a-new-p2p-key)
+5. [Chain Configuration](#chain-configuration)
+6. [Start the Node](#start-the-node)
+7. [Creating a Service with SystemD](#creating-a-service-with-systemd)
+
+________________________________________________________________________________
+
 Hardware requirements  
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/9ef8be29-1606-4c8a-b264-e83c25dbee23)
 
