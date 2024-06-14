@@ -94,4 +94,81 @@ https://eth-sepolia.g.alchemy.com/v2/AvlIDj-8eJlcz2NfOK1iMbR5iK1MnAtO
 ```
 
 ### Generate a new P2P key
+- Run  
+```bash
+fuel-core-keygen new --key-type peering
+```
+![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/4a9c515c-1bb7-49a0-ae5e-f241dfceb343)
+
+### Chain configuration
+To run a local node with persistence, you must have a folder with the following chain configuration files  
+- Create the folder and download the repository  
+
+```bash
+git clone https://github.com/FuelLabs/fuel-core chain-configuration
+mkdir .fuel-sepolia-testnet 
+cp -r chain-configuration/ignition/* ~/.fuel-sepolia-testnet/
+```
+
+- Start the node
+```bash
+fuel-core run \
+--service-name=<TU NODO>-sepolia-testnet-node \
+--keypair <P2P key> \
+--relayer ETH RPC API \
+--ip=0.0.0.0 --port=4000 --peering-port=30333 \
+--db-path ~/.fuel-sepolia-testnet \
+--snapshot ~/.fuel-sepolia-testnet \
+--utxo-validation --poa-instant false --enable-p2p \
+--reserved-nodes /dns4/p2p-testnet.fuel.network/tcp/30333/p2p/16Uiu2HAmDxoChB7AheKNvCVpD4PHJwuDGn8rifMBEHmEynGHvHrf \
+--sync-header-batch-size 100 \
+--enable-relayer \
+--relayer-v2-listening-contracts=0x01855B78C1f8868DE70e84507ec735983bf262dA \
+--relayer-da-deploy-height=5827607 \
+--relayer-log-page-size=500 \
+--sync-block-stream-buffer-size 30
+```
+![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/2274ade2-ffd8-49e9-a632-fe999135a359)
+
+Congratulations, your Fuel node is up and running!  
+
+## Creating a service with SystenD
+SystemD facilitates automatic and reliable management of the Fuel node, improving operational stability and efficiency.
+
+- Automation: SystemD allows you to automatically start the Fuel node at system start-up, ensuring that it is always up and running.
+- Supervision: Monitors the status of the node and restarts the service if it fails, guaranteeing continuous and reliable operation.
+
+- Create the service
+```bash
+sudo tee /etc/systemd/system/fueld.service > /dev/null << EOF
+[Unit]
+Description=Fuel Node Beta-5
+After=network.target
+
+[Service]
+User=$USER
+Type=simple
+ExecStart=$(which fuel-core run) \
+--service-name cumulofuel-sepolia-testnet \
+--keypair <P2P key> \
+--relayer https://eth-sepolia.g.alchemy.com/v2/<ETH RPC API> \
+--ip=0.0.0.0 --port=5000 --peering-port=40444 \
+--db-path $HOME/.fuel-sepolia-testnet \
+--snapshot $HOME/.fuel-sepolia-testnet \
+--utxo-validation --poa-instant false --enable-p2p \
+--reserved-nodes /dns4/p2p-testnet.fuel.network/tcp/30333/p2p/16Uiu2HAmDxoChB7AheKNvCVpD4PHJwuDGn8rifMBEHmEynGHvHrf \
+--sync-header-batch-size 100 \
+--enable-relayer \
+--relayer-v2-listening-contracts=0x01855B78C1f8868DE70e84507ec735983bf262dA \
+--relayer-da-deploy-height=5827607 \
+--relayer-log-page-size=500 \
+--sync-block-stream-buffer-size 30
+
+Restart=on-failure
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target 
+EOF
+```
 
