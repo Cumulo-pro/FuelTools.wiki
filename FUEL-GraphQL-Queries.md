@@ -51,5 +51,99 @@ Returns the version of the node’s app
 query { nodeInfo{nodeVersion}}
 ```
 
+### Chain Name
+Returns the name of the Chain  
+Returns the version of the node’s app  
+```bash
+query { chain{name}}
+```
 
+CLI
+```bash
+curl -X POST http://0.0.0.0:4000/v1/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ chain{name}}"}'
+```
+
+### Last block
+Returns the height of the last processed block.  
+```bash
+query { chain{latestBlock{ id height}}}
+```
+
+CLI
+```bash
+curl -X POST http://0.0.0.0:5000/v1/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ chain { latestBlock { id height } } }"}'
+```
+
+### Node health
+Indicates the status of the node
+```bash
+{"data":{"health":true}}
+```
+
+CLI
+```bash
+curl -X POST http://0.0.0.0:5000/v1/graphql \
+-H "Content-Type: application/json" \
+-d '{"query": "{ health }"}'
+```
+
+### Peers
+Returns the peers of the node
+```bash
+query { nodeInfo{peers{id}}}
+```
+
+CLI
+```bash
+curl -X POST http://0.0.0.0:5000/v1/graphql \
+-H "Content-Type: application/json" \
+-d '{"query": "{ nodeInfo{peers{id}} }"}'
+```
+
+## Queries with parameters
+The API has another type of queries that allow the introduction of parameters called query variables.  
+
+### Block information by height
+Displays the id of a block by entering its height.  
+```bash
+query Block($height: U64) { block(height: $height) { id } }
+```
+
+Variables:
+```bash
+{"height": "3412"}
+```
+![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/d6e206cb-59a5-438d-8f3a-74803c230dd5)
+
+### Obtain the asset balance of an address
+Displays the balance of cryptographic assets associated with a wallet by entering its address.  
+```bash
+query Balance($address: Address, $assetId: AssetId) {
+    balance(owner: $address, assetId: $assetId) {
+      owner
+      amount
+      assetId
+    }
+  }
+```
+
+Variables:
+```bash
+{
+  "address": "0xf4191cdce0e418264a745b4c1011dfa708a1da9face011aac8703537ce83a18a",
+  "assetId": "0xf8f8b6283d7fa5b672b530cbb84fcccb4ff8dc40f8176ef4544ddb1f1952ad07"
+}
+```
+
+![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/298f5995-86d6-4a42-84ae-2600b20f001b)
+
+_______________________________________________________
+## References
+[Introduction to the Fuel GraphQL API](https://docs.fuel.network/docs/graphql/overview/#introduction-to-the-fuel-graphql-api)
+
+[Recipes](https://docs.fuel.network/docs/graphql/recipes/#recipes)
 
