@@ -1,5 +1,25 @@
 ![image](https://github.com/Cumulo-pro/FuelTools/assets/2853158/99087007-3035-4c01-8fdd-4345a60c4a53)
 
+## Table of Contents
+
+1. [What is GraphQL?](#what-is-graphql)
+2. [HTTP and APIs](#http-and-apis)
+3. [How does GraphQL work?](#how-does-graphql-work)
+4. [GraphQL Queries](#graphql-queries)
+    1. [Simple Example: Node Version](#simple-example-node-version)
+5. [Example Queries](#example-queries)
+    1. [Node Version](#node-version)
+    2. [Chain Name](#chain-name)
+    3. [Last Block](#last-block)
+    4. [Node Health](#node-health)
+    5. [Peers](#peers)
+6. [Queries with Parameters](#queries-with-parameters)
+    1. [Block Information by Height](#block-information-by-height)
+    2. [Obtain the Asset Balance of an Address](#obtain-the-asset-balance-of-an-address)
+7. [References](#references)
+
+___________________________________________________________________________________________________
+
 ## What is GraphQL?
 GraphQL is a query language for APIs and an execution environment for performing these queries against existing data. It allows clients to request exactly the data they need, improving efficiency and reducing the amount of data transferred compared to traditional REST APIs.
 
